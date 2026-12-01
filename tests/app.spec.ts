@@ -1,0 +1,2 @@
+import {test,expect} from '@playwright/test';
+test('shows official population data and switches unavailable mode safely',async({page})=>{await page.goto('/');await expect(page.getByRole('heading',{name:'SHIBATA POPULATION LAB'})).toBeVisible();await expect(page.getByText('89,862')).toBeVisible();await page.getByRole('button',{name:/将来人口推計/}).click();await expect(page.getByText('NO PUBLISHED FILE')).toBeVisible()});
